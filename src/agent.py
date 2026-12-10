@@ -2,6 +2,7 @@
 agent.py
 The telecom agent: Gemini decides which tool to use for each message.
 The customer's phone comes from the login (session), never from the chat.
+If a model hits its free rate limit, the agent switches to the next model.
 """
 import json
 import os
@@ -16,7 +17,9 @@ from src.tools import get_customer_info, create_ticket, recommend_bundle, CUSTOM
 
 load_dotenv()
 client = genai.Client()
-MODEL = os.getenv("GEMINI_MODEL")
+
+# Fallback list: try the first model, switch to the next one if it hits the rate limit
+MODELS = [m.strip() for m in os.getenv("GEMINI_MODELS", "gemini-3.5-flash-lite").split(",")]
 
 SYSTEM_PROMPT = f"""You are a customer service agent for a Jordanian telecom company.
 Today's date is {date.today()}. The customer is already logged in.
@@ -46,13 +49,24 @@ class TelecomAgent:
     def __init__(self, phone):
         self.phone = phone              # comes from the login, not from the chat
         self.tool_log = []              # which tools were used for the last message
-        self.chat = client.chats.create(
-            model=MODEL,
+        self.tools = self._make_tools()
+        self.model_index = 0            # start with the first (best) model
+        self.chat = self._new_chat()
+
+    @property
+    def current_model(self):
+        return MODELS[self.model_index]
+
+    def _new_chat(self, history=None):
+        """Start a chat with the current model, optionally keeping earlier messages."""
+        return client.chats.create(
+            model=self.current_model,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_PROMPT,
-                tools=self._make_tools(),
+                tools=self.tools,
                 temperature=0.2,
             ),
+            history=history,
         )
 
     def _make_tools(self):
@@ -92,10 +106,21 @@ class TelecomAgent:
         return [search_knowledge, get_my_account, open_ticket, suggest_bundle]
 
     def ask(self, message):
-        """Send one message and return (answer, tools_used)."""
-        self.tool_log.clear()
-        response = self.chat.send_message(message)
-        return response.text, list(self.tool_log)
+        """Send one message and return (answer, tools_used).
+        If the current model hits its rate limit, switch to the next model and try again."""
+        while True:
+            self.tool_log.clear()
+            try:
+                response = self.chat.send_message(message)
+                return response.text, list(self.tool_log)
+            except Exception as e:
+                out_of_models = self.model_index >= len(MODELS) - 1
+                if "429" not in str(e) or out_of_models:
+                    raise
+                history = self.chat.get_history()     # keep the conversation
+                self.model_index += 1
+                print(f"[fallback] switching to {self.current_model}")
+                self.chat = self._new_chat(history)
 
 
 # ---- Terminal chat for testing ----
@@ -106,7 +131,7 @@ if __name__ == "__main__":
         print(f"  {i}. {c['name']} ({c['phone']})")
     choice = int(input("Choose a number: "))
     agent = TelecomAgent(customers[choice - 1]["phone"])
-    print("\nChat started. Type 'exit' to quit.\n")
+    print(f"\nChat started with {agent.current_model}. Type 'exit' to quit.\n")
 
     while True:
         message = input("You: ")
@@ -114,4 +139,4 @@ if __name__ == "__main__":
             break
         answer, tools_used = agent.ask(message)
         print(f"Agent: {answer.strip()}")
-        print(f"   (tools used: {', '.join(tools_used) or 'none'})\n")
+        print(f"   (tools used: {', '.join(tools_used) or 'none'} | model: {agent.current_model})\n")
