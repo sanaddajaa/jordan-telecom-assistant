@@ -1,0 +1,52 @@
+[
+  {
+    "phone": "0790000001",
+    "name": "أحمد خالد",
+    "plan": "Zain 9",
+    "line_type": "prepaid",
+    "balance_jod": 3.75,
+    "data_left_gb": 12.4,
+    "minutes_left": 18500,
+    "renewal_date": "2026-12-20"
+  },
+  {
+    "phone": "0790000002",
+    "name": "Lina Haddad",
+    "plan": "Zain 8+",
+    "line_type": "prepaid",
+    "balance_jod": 0.40,
+    "data_left_gb": 0.3,
+    "minutes_left": 0,
+    "renewal_date": "2026-12-12"
+  },
+  {
+    "phone": "0790000003",
+    "name": "محمد العلي",
+    "plan": "Go 15 Plus",
+    "line_type": "postpaid",
+    "balance_jod": 0,
+    "data_left_gb": 41.0,
+    "minutes_left": 2500,
+    "renewal_date": "2027-01-01"
+  },
+  {
+    "phone": "0790000004",
+    "name": "سارة يوسف",
+    "plan": "Zain Fiber Silver",
+    "line_type": "home_internet",
+    "balance_jod": 0,
+    "data_left_gb": null,
+    "minutes_left": null,
+    "renewal_date": "2026-12-28"
+  },
+  {
+    "phone": "0790000005",
+    "name": "Omar Nasser",
+    "plan": "Zain 9",
+    "line_type": "prepaid",
+    "balance_jod": 12.10,
+    "data_left_gb": 25.0,
+    "minutes_left": 20000,
+    "renewal_date": "2027-01-05"
+  }
+]
