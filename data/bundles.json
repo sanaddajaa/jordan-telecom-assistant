@@ -1,0 +1,16 @@
+[
+  {"name": "Zain Basic+", "line_type": "prepaid", "price_jod": 1, "data_gb": 0, "bonus_gb": 0, "local_minutes": "pay per use", "notes": "Local minute 2 piasters, internet 4 fils per MB"},
+  {"name": "Zain 8+", "line_type": "prepaid", "price_jod": 8.5, "data_gb": 15, "bonus_gb": 7.5, "local_minutes": "unlimited", "notes": "28 days. Bonus GB for first 3 subscriptions"},
+  {"name": "Zain 9", "line_type": "prepaid", "price_jod": 10.5, "data_gb": 25, "bonus_gb": 0, "local_minutes": "20,000 Zain + 3000 other networks", "notes": "30 international minutes, 3000 SMS"},
+  {"name": "Zain 10+", "line_type": "prepaid", "price_jod": 10.5, "data_gb": 25, "bonus_gb": 12.5, "local_minutes": "unlimited", "notes": "30 days. Bonus GB for first 3 subscriptions"},
+  {"name": "Turbo+", "line_type": "prepaid", "price_jod": 11, "data_gb": 15, "bonus_gb": 0, "local_minutes": "10,000 Zain + 1000 other networks", "notes": "Only 8 GB outside Amman. Extra 6 GB for Facebook. 14.42 JOD including tax"},
+  {"name": "Zain International line 11+", "line_type": "prepaid", "price_jod": 11.5, "data_gb": 30, "bonus_gb": 0, "local_minutes": "3000", "notes": "Free international minutes"},
+  {"name": "Zain 12", "line_type": "prepaid", "price_jod": 12.5, "data_gb": 35, "bonus_gb": 0, "local_minutes": "unlimited", "notes": "30 free international minutes"},
+  {"name": "Zain 13 5G", "line_type": "prepaid", "price_jod": 13.5, "data_gb": 40, "bonus_gb": 20, "local_minutes": "unlimited", "notes": "5G. Bonus GB for first 3 subscriptions"},
+  {"name": "Go 11 Plus", "line_type": "postpaid", "price_jod": 11, "data_gb": 20, "bonus_gb": 0, "local_minutes": "unlimited", "notes": "Data rollover. 2 JOD monthly discount with 24-month commitment"},
+  {"name": "Go 15 Plus", "line_type": "postpaid", "price_jod": 15, "data_gb": 25, "bonus_gb": 0, "local_minutes": "unlimited", "notes": "40 international minutes"},
+  {"name": "Go 25 Plus", "line_type": "postpaid", "price_jod": 25, "data_gb": 50, "bonus_gb": 0, "local_minutes": "unlimited", "notes": "5G. Website shows 50 or 60 GB, confirm on 1234"},
+  {"name": "Go 35 Plus", "line_type": "postpaid", "price_jod": 35, "data_gb": 60, "bonus_gb": 0, "local_minutes": "unlimited", "notes": "5G. Website shows 60 or 70 GB, confirm on 1234"},
+  {"name": "Go 50 Plus", "line_type": "postpaid", "price_jod": 50, "data_gb": 85, "bonus_gb": 0, "local_minutes": "unlimited", "notes": "150 international minutes"},
+  {"name": "Go 65 Plus", "line_type": "postpaid", "price_jod": 65, "data_gb": 95, "bonus_gb": 0, "local_minutes": "unlimited", "notes": "210 international minutes"}
+]
