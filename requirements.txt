@@ -1,5 +1,4 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
+
 chromadb
 sentence-transformers
 fastapi
@@ -8,3 +7,4 @@ google-genai
 gradio==6.33.0
 python-dotenv
 pandas
+spaces

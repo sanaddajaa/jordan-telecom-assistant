@@ -8,6 +8,18 @@ from pathlib import Path
 
 import gradio as gr
 
+# Hugging Face ZeroGPU needs at least one @spaces.GPU function to start.
+# This one is never called, so it uses no GPU time. On your laptop the
+# "spaces" library isn't installed, so this part is simply skipped.
+try:
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_placeholder():
+        pass
+except ImportError:
+    print("'spaces' library not found, skipping ZeroGPU setup (normal on a laptop)")
+
 # On a fresh server (like Hugging Face) the vector database doesn't exist yet,
 # so build it first. This must run BEFORE importing the agent, because
 # the agent imports the retriever, which opens the database right away.
