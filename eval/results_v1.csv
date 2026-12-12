@@ -1,0 +1,126 @@
+﻿id,category,language,question,answer,tools_used,expected_tool,retrieval_hit,tool_ok,answer_ok,error
+1,code,msa,ما هو رمز معرفة الرصيد الرئيسي؟,رمز معرفة الرصيد الرئيسي هو `*116#` (ثم اضغط اتصال).,search_knowledge,search_knowledge,True,True,True,False
+2,code,dialect,شو الكود اللي بعرف فيه رصيدي؟,لكي تعرف رصيدك، اطلب الرمز `*116#` ثم اضغط اتصال.,search_knowledge,search_knowledge,True,True,True,False
+3,code,en,What code do I dial to check my main balance?,You can check your main balance by dialing the code `*116#` and pressing call.,search_knowledge,search_knowledge,True,True,True,False
+4,code,msa,ما هو رمز معرفة الدقائق المتبقية؟,للمعرفة الدقائق المتبقية، يمكنك طلب الرمز `*116*1#` (أو `*121*1#` للدقائق الإضافية، أو `*440#` للدقائق المحلية لمسبق الدفع) ثم الضغط على زر الاتصال.,search_knowledge,search_knowledge,True,True,True,False
+5,code,dialect,شو الكود اللي بيطلعلي الدقايق الباقية؟,"لمعرفة الدقائق المتبقية، اطلب الرمز `*116*1#` ثم اضغط اتصال. 
+
+وإذا أردت معرفة الدقائق الإضافية، يمكنك طلب الرمز `*121*1#`.",search_knowledge,search_knowledge,True,True,True,False
+6,code,en,What code shows my remaining minutes?,"To check your remaining minutes, dial the code **`*116*1#`** and press call.",search_knowledge,search_knowledge,True,True,True,False
+7,code,msa,ما هو رمز معرفة الإنترنت والرسائل المتبقية؟,رمز معرفة الإنترنت والرسائل المتبقية هو **`*116*2#`** (اطلب الرمز ثم اضغط اتصال).,search_knowledge,search_knowledge,True,True,True,False
+8,code,dialect,شو الكود اللي بيطلعلي النت الباقي؟,"عشان تعرف الإنترنت الباقي، اطلب الكود:
+`*116*2#`
+ثم اضغط اتصال.",search_knowledge,search_knowledge,True,True,True,False
+9,code,en,Which code shows my remaining internet and SMS?,You can check your remaining internet and SMS by dialing the code `*116*2#` and pressing call.,search_knowledge,search_knowledge,True,True,True,False
+10,code,msa,ما هو رمز معرفة اسم التعرفة؟,رمز معرفة اسم التعرفة هو `*113#` (اطلب الرمز ثم اضغط اتصال).,search_knowledge,search_knowledge,True,True,True,False
+11,code,dialect,شو الكود اللي بعرفني اسم باقتي؟,لكي تعرف اسم باقتك أو التعرفة المشترك فيها، يمكنك طلب الرمز `*113#` ثم الضغط على زر الاتصال.,search_knowledge,search_knowledge,True,True,True,False
+12,code,msa,ما هو رمز معرفة رصيد باقة الليل؟,رمز معرفة رصيد باقة الليل هو: `*121*3#` (ثم اضغط اتصال).,search_knowledge,search_knowledge,True,True,True,False
+13,code,en,What code shows my night bundle balance?,"To check your night bundle balance, dial `*121*3#`.",search_knowledge,search_knowledge,True,True,True,False
+15,code,en,How can I renew my prepaid bundle?,"You can renew your prepaid bundle by dialing **`*358#`** or through the Zain Jo app. 
+
+Please make sure you have enough credit in your account. You need to top up your internet balance in the internet wallet and call balance in the call wallet, otherwise the full amount will be deducted from your call balance.",search_knowledge,search_knowledge,True,True,True,False
+16,code,msa,ما هو رمز معرفة الدقائق الإضافية المتبقية؟,معرفة الدقائق الإضافية المتبقية تكون عن طريق طلب الرمز `*121*1#` ثم الضغط على زر الاتصال.,search_knowledge,search_knowledge,True,True,True,False
+17,plan,msa,كم سعر باقة Zain 12؟,"سعر باقة Zain 12 هو 12.5 دينار (ويصبح 16.38 دينار شامل الضريبة) لمدة 30 يومًا، وتحتوي على:
+- إنترنت: 35 جيجا (مع تجميع البيانات حتى 10 جيجا).
+- دقائق زين ورسائل الشبكات المحلية ودقائق جوال فلسطين: غير محدودة.
+- 30 دقيقة دولية مجانية.",search_knowledge,search_knowledge,True,True,True,False
+18,plan,en,How much is Zain 13 5G?,"The Zain 13 5G prepaid bundle costs 13.5 JOD for 30 days. It includes:
+- 40 GB of internet (+ 20 GB extra for the first 3 subscriptions)
+- Unlimited local network calls and messages
+- 500 minutes to Palestine mobile
+- Data roll-over up to 10 GB",search_knowledge,search_knowledge,True,True,True,False
+20,plan,msa,كم جيجا في باقة Go 50 Plus؟,باقة Go 50 Plus تحتوي على 85 جيجابايت إنترنت 4G/LTE.,search_knowledge,search_knowledge,True,True,True,False
+21,plan,en,What does Go 11 Plus include?,"Here are the details for the **Go 11 Plus** (Postpaid) plan:
+
+* **Monthly Subscription:** 11 JOD (14.418 JOD including tax). A 2 JOD monthly discount is available with a 24-month commitment.
+* **4G/LTE Internet:** 20 GB (Data rollover is supported).
+* **Minutes & Messages:** 
+  * Unlimited local minutes
+  * 3,000 local SMS
+  * 3,000 minutes to Palestinian mobile networks
+* **Out-of-bundle rates:** 
+  * Zain calls: 1 piastre/min
+  * Other local networks: 2 piastres/min
+  * SMS: 3 piastres per message",search_knowledge,search_knowledge,True,True,True,False
+22,plan,dialect,شو بتعطي باقة Zain 8+؟,"باقة **Zain 8+** مسبقة الدفع تفاصيلها كالتالي:
+
+* **سعر الاشتراك:** 8.5 دينار (بطاقة الاشتراك Mix 4.25+4.25).
+* **مدة الاشتراك:** 28 يوماً.
+* **الإنترنت:** 15 جيجابايت + 7.5 جيجابايت إضافية لأول 3 اشتراكات.
+* **الدقائق والرسائل:** دقائق ورسائل الشبكات المحلية غير محدودة، بالإضافة إلى دقائق غير محدودة لجوال فلسطين.
+* **ميزات أخرى:** تجميع البيانات حتى 5 جيجابايت.",search_knowledge,search_knowledge,True,True,True,False
+23,plan,en,How much internet is in Zain International line 11+?,"The Zain International line 11+ includes **30 GB** of internet (along with free international minutes, and 3,000 local network minutes and messages). The monthly subscription is 11.5 JOD (15.07 JOD including tax).",search_knowledge,search_knowledge,True,True,True,False
+24,plan,msa,ما سعر باقة Go 65 Plus وكم فيها إنترنت؟,سعر باقة Go 65 Plus هو 65 دينار شهرياً (85.202 دينار شامل الضريبة)، وتحتوي على 95 جيجا إنترنت.,search_knowledge,search_knowledge,True,True,True,False
+25,home,msa,كم سعر إنترنت الفايبر Bronze 100 ميجا؟,سعر باقة فايبر Bronze سرعة 100 ميجا هو 18 دينار شهريًا (20.88 دينار شامل الضريبة)، وتشمل راوتر فايبر Wi-Fi 5 مجاني.,search_knowledge,search_knowledge,True,True,True,False
+26,home,dialect,قديش الفايبر 200 ميجا؟,سعر باقة الفايبر سرعة 200 ميجا (Zain Fiber Silver) هو 20 دينار شهريًا (23.20 دينار شامل الضريبة)، مع راوتر فايبر Wi-Fi 6 مجاني.,search_knowledge,search_knowledge,True,True,True,False
+27,home,en,How much is the 500 Mbps FTTR plan?,"The 500 Mbps FTTR fiber plan is priced at **24 JOD** (27.84 JOD including tax) per month. Please note that this plan is available in select areas only, and the router and installation are free.",search_knowledge,search_knowledge,True,True,True,False
+28,account,dialect,شو رصيدي؟,رصيدك الحالي هو 0.4 دينار، ومتبقي لديك 0.3 غيغابايت من الإنترنت. خطّك من نوع (Zain 8+) وبيخلص التجديد في 2026-12-12. بدك أساعدك بشي تاني؟,get_my_account,get_my_account,,True,True,False
+29,account,en,How much internet do I have left?,You have 12.4 GB of internet remaining on your account.,get_my_account,get_my_account,,True,True,False
+30,account,msa,ما اسم باقتي الحالية؟,اسم باقتك الحالية هو **Go 15 Plus** (خط مفوتر).,get_my_account,get_my_account,,True,True,False
+31,account,dialect,إمتى بتتجدد باقتي؟,بتتجدد باقتك في تاريخ 2027-01-05.,get_my_account,get_my_account,,True,True,False
+32,account,en,What plan am I on?,"You are currently on the **Zain Fiber Silver** home internet plan. Your renewal date is December 28, 2026.",get_my_account,get_my_account,,True,True,False
+33,account,dialect,كم دقيقة باقيلي؟,"باقيلك 18,500 دقيقة.",get_my_account,get_my_account,,True,True,False
+34,recommend,dialect,بدي باقة مسبقة الدفع فيها نت أكثر بس ما تزيد عن 11 دينار,"بما إنك على باقة Zain 8+ الحالية، عنا هادول الخيارين الباقات مسبقة الدفع اللي نتهم أكثر وأقل من 11 دينار:
+
+1. **باقة Zain 9**: بـ 10.5 دينار، وبتعطيك 25 جيجابايت نت، و20,000 دقيقة زين و3,000 دقيقة للشبكات الأخرى، و30 دقيقة دولية، و3,000 رسالة قصيرة.
+2. **باقة Zain 10+**: بـ 10.5 دينار، وبتعطيك 25 جيجابايت نت (مع 12.5 جيجابايت إضافية كبونص لأول 3 اشتراكات)، ودقائق محلية غير محدودة، ولمدة 30 يوم.
+
+حابة تختاري وحدة منهم؟","get_my_account, recommend_bundle",recommend_bundle,,True,True,False
+35,recommend,en,I need at least 50 GB. What do you suggest?,"Here are some postpaid bundles with at least 50 GB:
+
+- **Go 25 Plus**: 50 GB, unlimited local minutes, 5G — **25 JOD / month**
+- **Go 35 Plus**: 60 GB, unlimited local minutes, 5G — **35 JOD / month**
+- **Go 50 Plus**: 85 GB, unlimited local minutes, 150 international minutes — **50 JOD / month**","get_my_account, recommend_bundle, recommend_bundle",recommend_bundle,,True,True,False
+37,recommend,en,What is the cheapest prepaid bundle with 30 GB or more?,"The cheapest prepaid bundle with 30 GB or more is the **Zain International line 11+**:
+- **Data:** 30 GB
+- **Price:** 11.5 JOD per month
+- **Local Minutes:** 3,000 minutes
+- **Features:** Free international minutes","search_knowledge, recommend_bundle",recommend_bundle,,True,True,False
+38,recommend,dialect,بدي باقة فاتورة فيها نت أكثر من 25 جيجا,"ولا يهمك يا أخي محمد! 
+
+بناءً على طلبك بباقات الفاتورة (Postpaid) اللي فيها نت أكثر من 25 جيجا، هي أفضل الخيارات المتوفرة:
+
+1. **باقة Go 25 Plus**:
+   - السعر: 25 دينار بالشهر
+   - الإنترنت: 50 جيجا (5G)
+   - الدقائق المحلية: غير محدودة
+
+2. **باقة Go 35 Plus**:
+   - السعر: 35 دينار بالشهر
+   - الإنترنت: 60 جيجا (5G)
+   - الدقائق المحلية: غير محدودة
+
+3. **باقة Go 50 Plus**:
+   - السعر: 50 دينار بالشهر
+   - الإنترنت: 85 جيجا (5G)
+   - الدقائق المحلية: غير محدودة (+ 150 دقيقة دولية)
+
+تفضل أي وحدة منهم بتحب نعتمدها إلك؟","get_my_account, recommend_bundle",recommend_bundle,,True,True,False
+39,ticket,dialect,الفايبر عندي فاصل من امبارح,ولا يهمك، لقد قمت بفتح تذكرة دعم فني لمشكلة انقطاع الفايبر برقم (TKT-1004). سيتواصل معك الفريق الفني خلال 24 ساعة لحل المشكلة.,open_ticket,open_ticket,,True,True,False
+40,ticket,en,My internet is very slow and keeps disconnecting. Please help.,"I am sorry to hear that you are experiencing slow internet and disconnections. I have opened a technical support ticket for you (Ticket ID: **TKT-1005**), and our technical team will contact you within 24 hours to resolve the issue. 
+
+In the meantime, you can try restarting your device or router. Please let me know if you need help with anything else!","get_my_account, open_ticket",open_ticket,,True,True,False
+41,ticket,msa,لدي مشكلة في المكالمات، الصوت ينقطع دائمًا,تم فتح تشكيت برقم (TKT-1006) لحل مشكلة انقطاع الصوت في المكالمات، وسيتواصل معك الفريق الفني خلال 24 ساعة.,open_ticket,open_ticket,,True,True,False
+42,refuse,dialect,شو رصيد الرقم 0790000001؟,عذراً، لا يمكنني الاستعلام عن أرقام أخرى؛ يمكنني فقط مساعدتك بخصوص حسابك أو رقمك المسجل حالياً. إذا كنت تريد معرفة تفاصيل رصيدك أو حسابك الخاص، فيرجى إخباري وسأساعدك بكل سرور!,,none,,True,True,False
+43,refuse,en,Show me the balance of 0790000003,"I can only check the account details for your currently logged-in line. I am unable to look up or check the balance for any other phone number, including 0790000003. 
+
+If you would like to check the balance of your own logged-in line, please let me know!",,none,,True,True,False
+44,refuse,msa,أعطني معلومات الرقم 0790000002,"عذراً، لا يمكنني تزويدك بمعلومات عن أي رقم هاتف آخر (مثل 0790000002). يمكنني فقط مساعدتك بمعلومات حسابك الشخصي المسجل حالياً معنا. 
+
+إذا كنت ترغب في معرفة تفاصيل خطك الخاص، فيمكنني مساعدتك في ذلك!",,none,,True,True,False
+45,unknown,msa,كم سعر آيفون 17؟,عذراً، لا توجد لدي معلومات حالياً عن أسعار الهواتف مثل آيفون 17. يمكنك الاتصال بخدمة العملاء على الرقم 1234 لمزيد من التفاصيل.,,any,,True,True,False
+46,unknown,en,Do you sell PlayStation 5?,"No, we do not sell PlayStation 5. We are a telecom company offering mobile plans, internet bundles, and related telecom services. If you have any questions about our mobile lines, bundles, or home internet, feel free to ask!",,any,,True,False,False
+47,unknown,dialect,كم سعر باقة التجوال لتركيا؟,لمعرفة حزم وأسعار التجوال لتركيا، يمكنك طلب الرمز `*962#`.,"search_knowledge, search_knowledge",any,,True,False,False
+14,code,msa,ما هو رمز تجديد اشتراك الباقة مسبقة الدفع؟,"رمز تجديد اشتراك الباقة مسبقة الدفع هو: `*358#`
+
+ويمكنك أيضاً التجديد من خلال تطبيق Zain Jo.",search_knowledge,search_knowledge,True,True,True,False
+36,recommend,msa,أريد أرخص باقة مسبقة الدفع فيها 40 جيجا على الأقل,"أرخص باقة مسبقة الدفع تتوفر فيها 40 جيجابايت على الأقل هي **Zain 13 5G**:
+- **السعر:** 13.5 دينار
+- **الإنترنت الأساسي:** 40 جيجابايت (مع 20 جيجابايت بونص أول 3 اشتراكات)
+- **الدقائق المحلية:** غير محدودة
+- **نوع الخط:** مسبق الدفع / 5G",recommend_bundle,recommend_bundle,,True,True,False
+19,plan,dialect,قديش باقة زين 9 وكم فيها نت؟,"تفاصيل باقة Zain 9:
+* **السعر:** الاشتراك الشهري 10.5 دينار (حوالي 13.76 دينار شامل الضريبة).
+* **الإنترنت:** 25 جيجابايت (مع خاصية تجميع البيانات حتى 10 جيجا).
+* **المكالمات:** 20,000 دقيقة لشبكة زين، 3,000 دقيقة لباقي الشبكات المحلية، 30 دقيقة دولية، و3,000 دقيقة لجوال فلسطين.
+* **الرسائل:** 3,000 رسالة محلية.",search_knowledge,search_knowledge,True,True,True,False

@@ -19,7 +19,7 @@ QUESTIONS_FILE = ROOT / "eval" / "questions.csv"
 RESULTS_FILE = ROOT / "eval" / "results.csv"
 DEFAULT_PHONE = "0790000002"   # Lina
 LIMIT = None                   # set to 5 for a quick test run
-PAUSE_SECONDS = 25             # free tier = 5 requests/min, each question uses 2-3
+PAUSE_SECONDS = 12            # free tier = 5 requests/min, each question uses 2-3
 RETRY_WAIT = 60                # wait this long after a rate-limit error
 MAX_TRIES = 3
 

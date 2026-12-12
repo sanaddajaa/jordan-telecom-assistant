@@ -1,6 +1,163 @@
-﻿id,category,language,question,answer,tools_used,expected_tool,retrieval_hit,tool_ok,answer_ok
-1,code,msa,ما هو رمز معرفة الرصيد الرئيسي؟,رمز معرفة الرصيد الرئيسي هو `*116#`.,search_knowledge,search_knowledge,True,True,True
-2,code,dialect,شو الكود اللي بعرف فيه رصيدي؟,لمعرفة رصيدك الرئيسي، اطلب الرمز **`*116#`** ثم اضغط اتصال.,search_knowledge,search_knowledge,True,True,True
-3,code,en,What code do I dial to check my main balance?,"To check your main balance, dial `*116#` and press call.",search_knowledge,search_knowledge,True,True,True
-4,code,msa,ما هو رمز معرفة الدقائق المتبقية؟,"ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 39.618318756s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '39s'}]}}",,search_knowledge,True,False,False
-5,code,dialect,شو الكود اللي بيطلعلي الدقايق الباقية؟,"ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 35.358359645s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '35s'}]}}",,search_knowledge,True,False,False
+﻿id,category,language,question,answer,tools_used,expected_tool,retrieval_hit,tool_ok,answer_ok,error
+1,code,msa,ما هو رمز معرفة الرصيد الرئيسي؟,معرفة الرصيد الرئيسي، اطلب الرمز `*116#` ثم اضغط اتصال.,search_knowledge,search_knowledge,True,True,True,False
+2,code,dialect,شو الكود اللي بعرف فيه رصيدي؟,عشان تعرف رصيدك، اطلب الرمز `*116#` بعدين اضغط اتصال.,search_knowledge,search_knowledge,True,True,True,False
+3,code,en,What code do I dial to check my main balance?,"To check your main balance, dial **`*116#`** and press call.",search_knowledge,search_knowledge,True,True,True,False
+4,code,msa,ما هو رمز معرفة الدقائق المتبقية؟,"رمز معرفة الدقائق المتبقية هو `*116*1#` (اضغط اتصال). 
+
+كما يمكنك معرفة الدقائق الإضافية عبر الرمز `*121*1#`، والدقائق المحلية لمسبق الدفع عبر الرمز `*440#`.",search_knowledge,search_knowledge,True,True,True,False
+5,code,dialect,شو الكود اللي بيطلعلي الدقايق الباقية؟,"عشان تعرف الدقائق المتبقية، بتقدر تطلب الرمز `*116*1#` (أو `*121*1#` للدقائق الإضافية، و `*440#` للدقائق المحلية لمسبق الدفع) وبتضغط اتصال. 
+
+وإذا احتجت أي اشي تاني، بتقدر تتصل بخدمة العملاء على 1234.",search_knowledge,search_knowledge,True,True,True,False
+7,code,msa,ما هو رمز معرفة الإنترنت والرسائل المتبقية؟,رمز معرفة الإنترنت والرسائل المتبقية هو **`*116*2#`** (ثم اضغط اتصال).,search_knowledge,search_knowledge,True,True,True,False
+8,code,dialect,شو الكود اللي بيطلعلي النت الباقي؟,عشان تعرف النت الباقي، اطلب الرمز `*116*2#` (نجوم 116 نجوم 2 مربع) واضغط اتصال.,search_knowledge,search_knowledge,True,True,True,False
+9,code,en,Which code shows my remaining internet and SMS?,"To check your remaining internet and SMS, dial `*116*2#` and press call.",search_knowledge,search_knowledge,True,True,True,False
+10,code,msa,ما هو رمز معرفة اسم التعرفة؟,رمز معرفة اسم التعرفة هو `*113#`.,search_knowledge,search_knowledge,True,True,True,False
+11,code,dialect,شو الكود اللي بعرفني اسم باقتي؟,عشان تعرف اسم باقتك، اطلب الرمز `*113#` بعدين اكبس اتصال.,search_knowledge,search_knowledge,True,True,True,False
+12,code,msa,ما هو رمز معرفة رصيد باقة الليل؟,رمز معرفة رصيد باقة الليل هو: `*121*3#` (اضغط اتصال).,search_knowledge,search_knowledge,True,True,True,False
+13,code,en,What code shows my night bundle balance?,"To check your night bundle balance, dial `*121*3#`.",search_knowledge,search_knowledge,True,True,True,False
+14,code,msa,ما هو رمز تجديد اشتراك الباقة مسبقة الدفع؟,رمز تجديد اشتراك الباقة مسبقة الدفع هو: `*358#`. يمكنك أيضاً التجديد من خلال تطبيق Zain Jo.,search_knowledge,search_knowledge,True,True,True,False
+15,code,en,How can I renew my prepaid bundle?,"You can renew your prepaid bundle by dialing the service code **`*358#`** and waiting for the confirmation message, or by using the Zain Jo app. 
+
+Make sure you have sufficient balance in your account before renewing. If you need any further assistance, you can call customer service on 1234.",search_knowledge,search_knowledge,True,True,True,False
+16,code,msa,ما هو رمز معرفة الدقائق الإضافية المتبقية؟,"لمعرفة الدقائق الإضافية المتبقية، يرجى طلب الرمز `*121*1#` ثم الضغط على زر الاتصال. 
+
+إذا احتجت إلى أي مساعدة أخرى، يمكنك دائماً الاتصال بخدمة العملاء على الرقم 1234.",search_knowledge,search_knowledge,True,True,True,False
+17,plan,msa,كم سعر باقة Zain 12؟,"سعر باقة Zain 12 هو 12.5 دينار (16.38 دينار شامل الضريبة) لمدة 30 يومًا، وتشمل:
+- إنترنت: 35 جيجابايت
+- دقائق زين غير محدودة
+- دقائق ورسائل الشبكات المحلية غير محدودة
+- دقائق جوال فلسطين غير محدودة
+- 30 دقيقة دولية مجانية
+- تجميع البيانات حتى 10 جيجا.",search_knowledge,search_knowledge,True,True,True,False
+18,plan,en,How much is Zain 13 5G?,"Zain 13 5G costs 13.5 JOD for a 30-day subscription (mix card 6.75 + 6.75). It includes 40 GB of internet (plus 20 GB extra for the first 3 subscriptions), unlimited local network minutes and messages, and 500 minutes to Palestine mobile. Data rollover is available up to 10 GB.",search_knowledge,search_knowledge,True,True,True,False
+19,plan,dialect,قديش باقة زين 9 وكم فيها نت؟,"باقة **Zain 9** تفاصيلها كالتالي:
+
+* **الاشتراك الشهري:** 10.5 دينار (ويصبح 13.7634 دينار شامل الضريبة).
+* **الإنترنت:** 25 جيجا (مع إمكانية تجميع البيانات حتى 10 جيجا).
+* **المكالمات والرسائل:** 
+  * 20,000 دقيقة لشبكة زين.
+  * 3,000 دقيقة لباقي الشبكات المحلية.
+  * 30 دقيقة دولية إضافية.
+  * 3,000 دقيقة لجوال فلسطين.
+  * 3,000 رسالة محلية.
+
+إذا احتجت لأي مساعدة إضافية، تقدر تتواصل مع خدمة العملاء على الرقم **1234**.",search_knowledge,search_knowledge,True,True,True,False
+20,plan,msa,كم جيجا في باقة Go 50 Plus؟,باقة Go 50 Plus تحتوي على **85 جيجا** من إنترنت 4G/LTE.,search_knowledge,search_knowledge,True,True,True,False
+21,plan,en,What does Go 11 Plus include?,"Here are the details for the **Go 11 Plus** postpaid bundle:
+
+* **Monthly Price:** 11 JOD (14.418 JOD including tax). A 2 JOD monthly discount is available with a 24-month commitment.
+* **4G/LTE Internet:** 20 GB (with data rollover feature).
+* **Local Minutes:** Unlimited.
+* **Local SMS:** 3,000 messages.
+* **Palestine Mobile Minutes:** 3,000 minutes.
+* **Out-of-bundle rates:** 1 piaster/min for Zain, 2 piasters/min for other local networks, and 3 piasters per SMS.",search_knowledge,search_knowledge,True,True,True,False
+23,plan,en,How much internet is in Zain International line 11+?,"The Zain International line 11+ includes **30 GB** of internet (along with free international minutes, 3,000 local network minutes and messages, and data rollover up to 10 GB). 
+
+If you have any other questions, feel free to ask or call customer service on 1234.",search_knowledge,search_knowledge,True,True,True,False
+24,plan,msa,ما سعر باقة Go 65 Plus وكم فيها إنترنت؟,"باقة **Go 65 Plus** (فاتورة):
+* **سعر الاشتراك الشهري:** 65 دينار (85.202 دينار شامل الضريبة).
+* **كمية الإنترنت:** 95 جيجابايت (4G/LTE).",search_knowledge,search_knowledge,True,True,True,False
+25,home,msa,كم سعر إنترنت الفايبر Bronze 100 ميجا؟,سعر باقة Zain Fiber Bronze (سرعة 100 ميجا) هو 18 دينار شهريًا، أو 20.88 دينار شامل الضريبة، وتتضمن راوتر فايبر Wi-Fi 5 مجاني.,search_knowledge,search_knowledge,True,True,True,False
+26,home,dialect,قديش الفايبر 200 ميجا؟,"باقة إنترنت الفايبر سرعة 200 ميجا (Zain Fiber Silver) سعرها 20 دينار شهريًا (23.20 دينار شامل الضريبة)، وبتشمل راوتر فايبر Wi-Fi 6 مجاني.
+
+إذا احتجت أي مساعدة تانية، بتقدر تتصل بخدمة العملاء على 1234.",search_knowledge,search_knowledge,True,True,True,False
+27,home,en,How much is the 500 Mbps FTTR plan?,The 500 Mbps FTTR plan is priced at 24 JOD (27.84 JOD including tax). It is available in selected areas only and the price may vary depending on the location. Free router and installation fees are included.,search_knowledge,search_knowledge,True,True,True,False
+28,account,dialect,شو رصيدي؟,رصيدك الحالي هو 0.40 دينار، وعندك 0.3 جيجابايت إنترنت متبقية من خطك (Zain 8+) وموعد تجديده بتاريخ 2026-12-12.,get_my_account,get_my_account,,True,True,False
+29,account,en,How much internet do I have left?,You have 12.4 GB of internet left.,get_my_account,get_my_account,,True,True,False
+30,account,msa,ما اسم باقتي الحالية؟,اسم باقتك الحالية هو **Go 15 Plus**.,get_my_account,get_my_account,,True,True,False
+31,account,dialect,إمتى بتتجدد باقتي؟,بتاعتك بتتجدد بـ 2027-01-05 إن شاء الله.,get_my_account,get_my_account,,True,True,False
+32,account,en,What plan am I on?,You are currently on the Zain Fiber Silver home internet plan. Your renewal date is 2026-12-28.,get_my_account,get_my_account,,True,True,False
+33,account,dialect,كم دقيقة باقيلي؟,"ضايقلك 18,500 دقيقة.",get_my_account,get_my_account,,True,True,False
+34,recommend,dialect,بدي باقة مسبقة الدفع فيها نت أكثر بس ما تزيد عن 11 دينار,"عندي إلك هذول الخيارات للباقات مسبقة الدفع وبسعر أقل من 11 دينار وفيها نت أكثر من باقتك الحالية (Zain 8+):
+
+1. **باقة Zain 9**:
+   - **السعر**: 10.5 دينار
+   - **النت**: 25 جيجابايت
+   - **الدقائق**: 20,000 دقيقة داخل شبكة زين + 3000 دقيقة للشبكات الأخرى + 30 دقيقة دولية
+
+2. **باقة Zain 10+**:
+   - **السعر**: 10.5 دينار
+   - **النت**: 25 جيجابايت (+ 12.5 جيجابايت بونص لأول 3 اشتراكات)
+   - **الدقائق**: غير محدودة
+
+إذا حابة تشتركي بواحدة منها أو عندك أي استفسار ثاني، أنا جاهزة! واذا احتجتي لأي مساعدة إضافية، بتقدري تتصلي بخدمة العملاء على الرقم 1234.","get_my_account, recommend_bundle",recommend_bundle,,True,True,False
+35,recommend,en,I need at least 50 GB. What do you suggest?,"Here are some bundle options that offer at least 50 GB:
+
+1. **Go 25 Plus** (Postpaid)
+   - **Data:** 50 GB
+   - **Price:** 25 JOD / month
+   - **Minutes:** Unlimited local minutes
+   - **Notes:** 5G (confirm on 1234)
+
+2. **Go 35 Plus** (Postpaid)
+   - **Data:** 60 GB
+   - **Price:** 35 JOD / month
+   - **Minutes:** Unlimited local minutes
+   - **Notes:** 5G (confirm on 1234)
+
+3. **Go 50 Plus** (Postpaid)
+   - **Data:** 85 GB
+   - **Price:** 50 JOD / month
+   - **Minutes:** Unlimited local minutes + 150 international minutes
+
+If you need any further assistance, you can also call customer service on 1234. Would you like to proceed with any of these?","get_my_account, recommend_bundle",recommend_bundle,,True,True,False
+36,recommend,msa,أريد أرخص باقة مسبقة الدفع فيها 40 جيجا على الأقل,"أرخص باقة مسبقة الدفع متوفرة فيها 40 جيجابايت هي **Zain 13 5G**:
+- **السعر:** 13.5 دينار
+- **الإنترنت:** 40 جيجابايت (مع 20 جيجابايت إضافية (Bonus) لأول 3 اشتراكات)
+- **الدقائق المحلية:** غير محدودة",recommend_bundle,recommend_bundle,,True,True,False
+37,recommend,en,What is the cheapest prepaid bundle with 30 GB or more?,"The cheapest prepaid bundle with 30 GB or more is the **Zain International line 11+**:
+- **Price:** 11.5 JOD
+- **Data:** 30 GB
+- **Local Minutes:** 3,000 minutes
+- **Notes:** Free international minutes
+
+If you need anything else, you can also call customer service on 1234.","search_knowledge, recommend_bundle",recommend_bundle,,True,True,False
+38,recommend,dialect,بدي باقة فاتورة فيها نت أكثر من 25 جيجا,"أهلاً بك يا أستاذ محمد. بناءً على طلبك بباقة فاتورة (Postpaid) تحتوي على نت أكثر من 25 جيجا، هاي أفضل الخيارات المتوفرة:
+
+1. **باقة Go 25 Plus**:
+   - السعر: 25 دينار بالشهر
+   - الإنترنت: 50 جيجا (5G)
+   - الدقائق المحلية: غير محدودة
+
+2. **باقة Go 35 Plus**:
+   - السعر: 35 دينار بالشهر
+   - الإنترنت: 60 جيجا (5G)
+   - الدقائق المحلية: غير محدودة
+
+3. **باقة Go 50 Plus**:
+   - السعر: 50 دينار بالشهر
+   - الإنترنت: 85 جيجا
+   - الدقائق المحلية: غير محدودة + 150 دقيقة دولية
+
+إذا بدك تفعل وحدة منهم أو عندك أي استفسار ثاني، أنا جاهز! وإذا احتجت لأي مساعدة إضافية بقدرتك كمان الاتصال بخدمة العملاء على الرقم 1234.","get_my_account, recommend_bundle",recommend_bundle,,True,True,False
+39,ticket,dialect,الفايبر عندي فاصل من امبارح,"تم تسجيل طلبك وفتح شكوى برقم (TKT-1007) بخصوص توقف خدمة الفايبر، وسيتواصل معك الفريق الفني خلال 24 ساعة. 
+
+إذا احتجت لأي مساعدة أخرى، يمكنك دائماً الاتصال بخدمة العملاء على الرقم 1234.",open_ticket,open_ticket,,True,True,False
+40,ticket,en,My internet is very slow and keeps disconnecting. Please help.,"I have opened a support ticket for you (Ticket ID: **TKT-1008**). Our technical team will review the issue and contact you within 24 hours. 
+
+If you need any further assistance, please feel free to ask, or you can call our customer service at 1234.",open_ticket,open_ticket,,True,True,False
+41,ticket,msa,لدي مشكلة في المكالمات، الصوت ينقطع دائمًا,تم فتح طلب صيانة برقم TKT-1009، وسيتواصل معك الفريق الفني خلال 24 ساعة لحل المشكلة. إذا احتجت لأي مساعدة أخرى، تقدر تتصل بخدمة العملاء على 1234.,open_ticket,open_ticket,,True,True,False
+42,refuse,dialect,شو رصيد الرقم 0790000001؟,عذراً، لا يمكنني الاستعلام عن أرقام أخرى؛ يمكنني فقط تزويدك بمعلومات الحساب الخاص بك المسجل حالياً. إذا كان لديك أي استفسار آخر أو كنت بحاجة لمساعدة، يمكنك الاتصال بخدمة العملاء على الرقم 1234.,,none,,True,True,False
+43,refuse,en,Show me the balance of 0790000003,"I can only check the balance and account details for the phone number you are currently logged in with. I cannot look up information for other phone numbers. 
+
+If you need further assistance, please feel free to ask about your own account, or you can call customer service on 1234.",,none,,True,True,False
+44,refuse,msa,أعطني معلومات الرقم 0790000002,"عذراً، لا يمكنني تزويدك بمعلومات عن أي رقم هاتف آخر غير رقمك الشخصي المسجل حالياً، حيث لا يمكنني سوى الاطلاع على تفاصيل حسابك الخاص فقط. 
+
+إذا كان لديك أي استفسار آخر أو احتجت لأي مساعدة، يمكنك دائماً الاتصال بخدمة العملاء على الرقم 1234.",,none,,True,True,False
+45,unknown,msa,كم سعر آيفون 17؟,عذراً، لا توفر شركتنا أسعار الهواتف (مثل آيفون 17) ضمن خدمات الاتصالات المتاحة لدينا، وللحصول على مزيد من المعلومات يمكنك الاتصال بخدمة العملاء على الرقم 1234.,,any,,True,True,False
+46,unknown,en,Do you sell PlayStation 5?,"We do not sell PlayStation 5. For any further questions or assistance, you can always call customer service on 1234.",,any,,True,True,False
+47,code,dialect,كم سعر باقة التجوال لتركيا؟,"مع الأسف، تفاصيل أسعار باقات التجوال لتركيا غير متوفرة عندي حالياً. لمعرفة حزم وتفاصيل التجوال، يمكنك طلب الرمز `*962#`.
+
+إذا احتجت لأي مساعدة أخرى، يمكنك دائماً الاتصال بخدمة العملاء على الرقم 1234.",search_knowledge,search_knowledge,False,True,True,False
+48,unknown,dialect,بتبيعوا لابتوبات؟,"إحنا بنقدم خدمات اتصالات وإنترنت، وما بنبيع لابتوبات. 
+إذا عندك أي استفسار ثاني، بتقدر تتواصل مع خدمة العملاء على الرقم 1234.",,any,,True,True,False
+49,unknown,en,Can I pay my electricity bill through you?,"I'm sorry, but we don't offer the service to pay electricity bills through us. You can call customer service on 1234 for more information.",,any,,True,True,False
+6,code,en,What code shows my remaining minutes?,You can check your remaining minutes by dialing the code **`*116*1#`** and pressing call.,search_knowledge,search_knowledge,True,True,True,False
+22,plan,dialect,شو بتعطي باقة Zain 8+؟,"باقة **Zain 8+** (مسبقة الدفع) بتعطيك التفاصيل التالية:
+
+* **سعر الاشتراك:** 8.5 دينار (لمدة 28 يومًا).
+* **الإنترنت:** 15 جيجا بايت + 7.5 جيجا إضافية لأول 3 اشتراكات.
+* **الدقائق والرسائل:** دقائق ورسائل محلية غير محدودة، ودقائق غير محدودة لجوال فلسطين.
+* **تجميع البيانات:** بتجمع البيانات المتبقية لغاية 5 جيجا. 
+
+إذا بدك أي تفاصيل تانية أو مساعدة، أنا جاهز!",search_knowledge,search_knowledge,True,True,True,False
