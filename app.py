@@ -4,8 +4,17 @@ Web chat for the Jordan Telecom Assistant (Gradio).
 Run: python app.py
 """
 import json
+from pathlib import Path
 
 import gradio as gr
+
+# On a fresh server (like Hugging Face) the vector database doesn't exist yet,
+# so build it first. This must run BEFORE importing the agent, because
+# the agent imports the retriever, which opens the database right away.
+ROOT = Path(__file__).resolve().parent
+if not (ROOT / "chroma_db").exists():
+    from src.ingest import main as build_database
+    build_database()
 
 from src.agent import TelecomAgent
 from src.tools import CUSTOMERS_FILE
