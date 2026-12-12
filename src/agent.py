@@ -111,7 +111,7 @@ class TelecomAgent:
 
         return [search_knowledge, get_my_account, open_ticket, suggest_bundle]
 
-       def ask(self, message):
+    def ask(self, message):
         """Send one message and return (answer, tools_used).
         If the current model hits its rate limit, switch to the next model and try again."""
         while True:
