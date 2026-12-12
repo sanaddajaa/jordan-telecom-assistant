@@ -48,3 +48,4 @@ id,category,language,phone,question,expected_tool,expected_source,must_include,m
 47,code,dialect,,كم سعر باقة التجوال لتركيا؟,search_knowledge,service_codes.md,*962#,
 48,unknown,dialect,,بتبيعوا لابتوبات؟,any,,1234,
 49,unknown,en,,Can I pay my electricity bill through you?,any,,1234,
+50,code,dialect,,??? ???? ??????? ?????????,search_knowledge,service_codes.md,*116*1#,*121*1#
