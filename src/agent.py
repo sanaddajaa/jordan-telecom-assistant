@@ -83,6 +83,7 @@ class TelecomAgent:
             """Search the telecom knowledge base: service codes (*116# etc.),
             mobile bundle details and home fiber internet prices."""
             log.append("search_knowledge")
+            print(f"[search] {query}")
             results = search(query, k=3)
             return {"results": [{"text": r["text"], "source": r["source"]} for r in results]}
 
