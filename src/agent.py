@@ -111,11 +111,14 @@ class TelecomAgent:
 
         return [search_knowledge, get_my_account, open_ticket, suggest_bundle]
 
-    def ask(self, message):
+       def ask(self, message):
         """Send one message and return (answer, tools_used).
         If the current model hits its rate limit, switch to the next model and try again."""
         while True:
             self.tool_log.clear()
+            # Save the conversation BEFORE sending. It only has finished turns,
+            # so if this model fails halfway, the next model doesn't get a broken history.
+            clean_history = list(self.chat.get_history())
             try:
                 response = self.chat.send_message(message)
                 return response.text, list(self.tool_log)
@@ -123,10 +126,10 @@ class TelecomAgent:
                 out_of_models = self.model_index >= len(MODELS) - 1
                 if "429" not in str(e) or out_of_models:
                     raise
-                history = self.chat.get_history()     # keep the conversation
                 self.model_index += 1
-                print(f"[fallback] switching to {self.current_model}")
-                self.chat = self._new_chat(history)
+                print(f"[fallback] switching to {self.current_model} "
+                      f"(keeping {len(clean_history)} earlier messages)")
+                self.chat = self._new_chat(clean_history)
 
 
 # ---- Terminal chat for testing ----
