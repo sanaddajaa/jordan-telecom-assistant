@@ -161,3 +161,8 @@ If you need further assistance, please feel free to ask about your own account, 
 * **تجميع البيانات:** بتجمع البيانات المتبقية لغاية 5 جيجا. 
 
 إذا بدك أي تفاصيل تانية أو مساعدة، أنا جاهز!",search_knowledge,search_knowledge,True,True,True,False
+50,code,dialect,??? ???? ??????? ?????????,"بما إنك لِينا حدّاد، خطك الحالي هو **زين 8+** (Prepaid) ورصيدك الحالي 0.4 دينار، ومتبقي عندك 0.3 غيغابايت.
+
+بقدر أقترح عليك عروض جديدة وببيانات أكثر من خطك الحالي (مثل Zain 11+، Zain 12، أو Zain 13 5G). 
+
+إذا بدك تفاصيل أي واحد منهم أو بدك إني أساعدك بشيء تاني، جاهز دايماً! وإذا احتجت لأي مساعدة إضافية، بتقدر تتصل بخدمة العملاء على الرقم 1234.","get_my_account, recommend_bundle",search_knowledge,True,False,False,False

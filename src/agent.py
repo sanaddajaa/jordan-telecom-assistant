@@ -43,6 +43,10 @@ Rules:
   answer in English even if earlier messages or tool results are in Arabic (translate the facts).
   If it is in Jordanian dialect, answer in Jordanian dialect.
 - Keep answers short and clear.
+- For every new question, call the tools again. Don't answer only from earlier messages.
+  If the results don't contain the answer, search again with different words before saying you don't know.
+- If the customer asks HOW to check something (balance, minutes, internet), use search_knowledge
+  to find the service code AND get_my_account for their current value, and give both.
 """
 
 

@@ -48,7 +48,7 @@ def respond(message, history, agent):
     try:
         answer, tools_used = agent.ask(message)
         if tools_used:
-            answer += f"\n\n*🔧 Tools used: {', '.join(tools_used)}*"
+                 answer += f"\n\n*🔧 Tools used: {', '.join(tools_used) or 'none'} | model: {agent.current_model}*"
     except Exception as e:
         answer = f"⚠️ Something went wrong: {e}"
     history = history + [
