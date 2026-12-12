@@ -3,9 +3,11 @@ agent.py
 The telecom agent: Gemini decides which tool to use for each message.
 The customer's phone comes from the login (session), never from the chat.
 If a model hits its free rate limit, the agent switches to the next model.
+A guardrail checks that every service code in the answer appears in the search results.
 """
 import json
 import os
+import re
 from datetime import date
 
 from dotenv import load_dotenv
@@ -20,6 +22,9 @@ client = genai.Client()
 
 # Fallback list: try the first model, switch to the next one if it hits the rate limit
 MODELS = [m.strip() for m in os.getenv("GEMINI_MODELS", "gemini-3.5-flash-lite").split(",")]
+
+# A service code looks like *116# or *116*1#: a star, then digits and stars, then #
+CODE_PATTERN = re.compile(r"\*[0-9*]+#")
 
 SYSTEM_PROMPT = f"""You are a customer service agent for a Jordanian telecom company.
 Today's date is {date.today()}. The customer is already logged in.
@@ -36,6 +41,7 @@ How to work:
 
 Rules:
 - Only use facts from tool results. Never invent prices, codes or numbers.
+- Copy service codes EXACTLY, character by character, as they appear in the search results.
 - You can only see the logged-in customer's data. If they ask about another phone number, politely refuse.
 - If the question is outside our telecom services, or the answer is not in the tool results,
   say so clearly and ALWAYS add that the customer can call customer service on 1234.
@@ -54,6 +60,7 @@ class TelecomAgent:
     def __init__(self, phone):
         self.phone = phone              # comes from the login, not from the chat
         self.tool_log = []              # which tools were used for the last message
+        self.seen_results = []          # text of every search result in this conversation
         self.tools = self._make_tools()
         self.model_index = 0            # start with the first (best) model
         self.chat = self._new_chat()
@@ -78,6 +85,7 @@ class TelecomAgent:
         """Build the tools. The phone is fixed here, so Gemini can't choose it."""
         phone = self.phone
         log = self.tool_log
+        seen = self.seen_results
 
         def search_knowledge(query: str) -> dict:
             """Search the telecom knowledge base: service codes (*116# etc.),
@@ -85,6 +93,8 @@ class TelecomAgent:
             log.append("search_knowledge")
             print(f"[search] {query}")
             results = search(query, k=3)
+            for r in results:
+                seen.append(r["text"])      # remember for the code guardrail
             return {"results": [{"text": r["text"], "source": r["source"]} for r in results]}
 
         def get_my_account() -> dict:
@@ -111,6 +121,27 @@ class TelecomAgent:
 
         return [search_knowledge, get_my_account, open_ticket, suggest_bundle]
 
+    def _check_codes(self, answer):
+        """Guardrail: every service code in the answer must appear exactly in the search results.
+        If one doesn't, ask the model once to correct its answer."""
+        known_text = " ".join(self.seen_results)
+        bad_codes = [c for c in CODE_PATTERN.findall(answer or "") if c not in known_text]
+        if not bad_codes:
+            return answer
+
+        print(f"[guard] codes not in search results: {bad_codes}. Asking the model to fix it.")
+        try:
+            fixed = self.chat.send_message(
+                f"Check your last answer: the code(s) {', '.join(bad_codes)} do not appear in the "
+                "search results. Rewrite the answer using ONLY codes copied exactly from the "
+                "search results. Reply with the corrected answer only, in the same language as before."
+            )
+            print(f"[guard] corrected answer: {fixed.text[:80]}")
+            return fixed.text
+        except Exception as e:
+            print(f"[guard] could not correct ({e}), keeping the first answer")
+            return answer
+
     def ask(self, message):
         """Send one message and return (answer, tools_used).
         If the current model hits its rate limit, switch to the next model and try again."""
@@ -121,7 +152,8 @@ class TelecomAgent:
             clean_history = list(self.chat.get_history())
             try:
                 response = self.chat.send_message(message)
-                return response.text, list(self.tool_log)
+                answer = self._check_codes(response.text)
+                return answer, list(self.tool_log)
             except Exception as e:
                 out_of_models = self.model_index >= len(MODELS) - 1
                 if "429" not in str(e) or out_of_models:
