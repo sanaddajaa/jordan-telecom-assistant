@@ -147,6 +147,7 @@ class TelecomAgent:
         If the current model hits its rate limit, switch to the next model and try again."""
         while True:
             self.tool_log.clear()
+            print(f"[ask] model={self.current_model} message={message[:40]}")
             # Save the conversation BEFORE sending. It only has finished turns,
             # so if this model fails halfway, the next model doesn't get a broken history.
             clean_history = list(self.chat.get_history())
