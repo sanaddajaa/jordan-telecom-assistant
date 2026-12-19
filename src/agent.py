@@ -156,7 +156,8 @@ class TelecomAgent:
                 return answer, list(self.tool_log)
             except Exception as e:
                 out_of_models = self.model_index >= len(MODELS) - 1
-                if "429" not in str(e) or out_of_models:
+                can_switch = "429" in str(e) or "503" in str(e)   # limit reached, or overloaded
+                if not can_switch or out_of_models:
                     raise
                 self.model_index += 1
                 print(f"[fallback] switching to {self.current_model} "
