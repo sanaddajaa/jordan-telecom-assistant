@@ -2,7 +2,7 @@
 agent.py
 The telecom agent: Gemini decides which tool to use for each message.
 The customer's phone comes from the login (session), never from the chat.
-If a model hits its free rate limit, the agent switches to the next model.
+If a model hits its limit, is overloaded, or is too slow, the agent switches to the next model.
 A guardrail checks that every service code in the answer appears in the search results.
 """
 import json
@@ -18,9 +18,18 @@ from src.retriever import search
 from src.tools import get_customer_info, create_ticket, recommend_bundle, CUSTOMERS_FILE
 
 load_dotenv()
-client = genai.Client()
 
-# Fallback list: try the first model, switch to the next one if it hits the rate limit
+# Fail fast: try each request only once, and never wait more than 30 seconds.
+# If a model is overloaded or slow, our own fallback switches to the next model
+# instead of the library retrying the same model for minutes.
+client = genai.Client(
+    http_options=types.HttpOptions(
+        timeout=30_000,                                      # milliseconds
+        retry_options=types.HttpRetryOptions(attempts=1),    # no automatic retries
+    )
+)
+
+# Fallback list: try the first model, switch to the next one if it can't answer
 MODELS = [m.strip() for m in os.getenv("GEMINI_MODELS", "gemini-3.5-flash-lite").split(",")]
 
 # A service code looks like *116# or *116*1#: a star, then digits and stars, then #
@@ -54,6 +63,15 @@ Rules:
 - If the customer asks HOW to check something (balance, minutes, internet), use search_knowledge
   to find the service code AND get_my_account for their current value, and give both.
 """
+
+
+def should_switch_model(error):
+    """True if the error means 'this model can't answer right now, try another one'."""
+    text = f"{type(error).__name__} {error}".lower()
+    return ("429" in text                # daily or per-minute limit reached
+            or "503" in text             # model overloaded
+            or "timeout" in text         # request took too long
+            or "timed out" in text)
 
 
 class TelecomAgent:
@@ -144,7 +162,7 @@ class TelecomAgent:
 
     def ask(self, message):
         """Send one message and return (answer, tools_used).
-        If the current model hits its rate limit, switch to the next model and try again."""
+        If the current model can't answer (limit, overload, timeout), switch to the next one."""
         while True:
             self.tool_log.clear()
             print(f"[ask] model={self.current_model} message={message[:40]}")
@@ -157,11 +175,10 @@ class TelecomAgent:
                 return answer, list(self.tool_log)
             except Exception as e:
                 out_of_models = self.model_index >= len(MODELS) - 1
-                can_switch = "429" in str(e) or "503" in str(e)   # limit reached, or overloaded
-                if not can_switch or out_of_models:
+                if not should_switch_model(e) or out_of_models:
                     raise
                 self.model_index += 1
-                print(f"[fallback] switching to {self.current_model} "
+                print(f"[fallback] {type(e).__name__}: switching to {self.current_model} "
                       f"(keeping {len(clean_history)} earlier messages)")
                 self.chat = self._new_chat(clean_history)
 
