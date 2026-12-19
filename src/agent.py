@@ -112,6 +112,7 @@ class TelecomAgent:
             log.append("search_knowledge")
             print(f"[search] {query}")
             results = search(query, k=3)
+            print("[results] " + " | ".join(f"{r['score']} {r['text'][15:55]}" for r in results))
             for r in results:
                 seen.append(r["text"])      # remember for the code guardrail
             return {"results": [{"text": r["text"], "source": r["source"]} for r in results]}
