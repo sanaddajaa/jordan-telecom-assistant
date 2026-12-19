@@ -70,6 +70,7 @@ def should_switch_model(error):
     text = f"{type(error).__name__} {error}".lower()
     return ("429" in text                # daily or per-minute limit reached
             or "503" in text             # model overloaded
+            or "504" in text             # model too slow (deadline exceeded)
             or "timeout" in text         # request took too long
             or "timed out" in text)
 

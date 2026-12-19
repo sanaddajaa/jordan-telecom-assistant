@@ -49,7 +49,7 @@ def respond(message, history, agent):
         answer, tools_used = agent.ask(message)
         answer += f"\n\n*🔧 Tools used: {', '.join(tools_used) or 'none'} | model: {agent.current_model}*"
     except Exception as e:
-        if "503" in str(e) or "429" in str(e):
+        if "503" in str(e) or "429" in str(e) or "504" in str(e):
             answer = "⚠️ The AI service is busy right now. Please try again in a minute."
         else:
             answer = f"⚠️ Something went wrong: {e}"
