@@ -44,7 +44,7 @@ def main():
 
     # 3: embed
     print("Loading bge-m3 (the first time it downloads about 2 GB)...")
-    model = SentenceTransformer(EMBED_MODEL)
+    model = SentenceTransformer(EMBED_MODEL, device="cpu")
     texts = [c["text"] for c in chunks]
     embeddings = model.encode(texts, normalize_embeddings=True, show_progress_bar=True)
 

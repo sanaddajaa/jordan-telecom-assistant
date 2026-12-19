@@ -14,7 +14,9 @@ COLLECTION_NAME = "telecom_knowledge"
 EMBED_MODEL = "BAAI/bge-m3"
 
 # Load the model and the database once, when this file is imported
-model = SentenceTransformer(EMBED_MODEL)
+model = SentenceTransformer(EMBED_MODEL, device="cpu")   # never let ZeroGPU take the model
+import torch
+print(f"[retriever] model on {model.device}, torch says GPU available: {torch.cuda.is_available()}")
 client = chromadb.PersistentClient(path=str(DB_DIR))
 collection = client.get_collection(COLLECTION_NAME)
 
