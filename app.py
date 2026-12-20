@@ -97,12 +97,12 @@ with gr.Blocks(title="Jordan Telecom Assistant") as demo:
     )
 
     # Log in when the page opens, and again whenever the dropdown changes
-    demo.load(login, inputs=login_box, outputs=[agent_state, chatbot])
-    login_box.change(login, inputs=login_box, outputs=[agent_state, chatbot])
+    demo.load(login, inputs=login_box, outputs=[agent_state, chatbot], api_visibility="private")
+    login_box.change(login, inputs=login_box, outputs=[agent_state, chatbot], api_visibility="private")
 
     # Send on Enter
     message_box.submit(respond, inputs=[message_box, chatbot, agent_state],
-                       outputs=[message_box, chatbot])
+                       outputs=[message_box, chatbot], api_visibility="private")
 
 
 if __name__ == "__main__":
